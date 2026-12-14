@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Local Thmanyah Fonts (خط ثمانية) — 100% Offline Ready */
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah/thmanyah-sans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah/thmanyah-sans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah/thmanyah-sans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah/thmanyah-sans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah/thmanyah-sans-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah/thmanyah-serif-display-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah/thmanyah-serif-display-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("/fonts/thmanyah/thmanyah-serif-text-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Text";
+  src: url("/fonts/thmanyah/thmanyah-serif-text-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --spring-peach: #FFB4A0;
+  --spring-lemon: #EEFF7C;
+  --spring-lavender: #D1BFF3;
+  --spring-butter: #FFFCCB;
+  --spring-meadow: #BCDF45;
+  --spring-sky: #76DDFF;
+  --spring-sun: #FFF653;
+  --spring-coral: #FA757A;
+  --spring-mist: #B4E3E9;
+  --spring-olive: #B4B600;
+  --spring-blossom: #FFDAE1;
+  --spring-tangerine: #F86C0D;
+
+  --canvas-bg: #FCFBF7;
+  --glass-surface: rgba(255, 255, 255, 0.72);
+  --glass-surface-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-hairline: rgba(24, 20, 32, 0.08);
+  --ink-primary: #181420;
+  --ink-secondary: #4D4759;
+  --ink-muted: #766F85;
+}
+
+.dark {
+  --canvas-bg: #151424;
+  --glass-surface: rgba(32, 30, 52, 0.76);
+  --glass-surface-strong: rgba(28, 26, 46, 0.90);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-hairline: rgba(255, 255, 255, 0.12);
+  --ink-primary: #F8F7FC;
+  --ink-secondary: #D4CFE3;
+  --ink-muted: #A69EC0;
+}
+
+@layer base {
+  html {
+    font-family: "Thmanyah Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--canvas-bg);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--canvas-bg);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Thmanyah Serif Display", "Thmanyah Sans", serif;
+}
+
+.font-editorial {
+  font-family: "Thmanyah Serif Text", "Thmanyah Sans", serif;
+}
+
+.font-sans-thmanyah {
+  font-family: "Thmanyah Sans", system-ui, sans-serif;
+}
+
+/* iOS 2026 Liquid Glass Material */
+.ios-glass {
+  background: var(--glass-surface);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid var(--glass-hairline);
+  box-shadow:
+    inset 0 1px 0 var(--glass-border),
+    0 10px 30px -12px rgba(20, 16, 36, 0.08);
+}
+
+.dark .ios-glass {
+  box-shadow:
+    inset 0 1px 0 var(--glass-border),
+    0 14px 36px -14px rgba(0, 0, 0, 0.55);
+}
+
+.ios-glass-strong {
+  background: var(--glass-surface-strong);
+  backdrop-filter: blur(34px) saturate(200%);
+  -webkit-backdrop-filter: blur(34px) saturate(200%);
+  border: 1px solid var(--glass-hairline);
+  box-shadow:
+    inset 0 1px 0 var(--glass-border),
+    0 20px 44px -16px rgba(20, 16, 36, 0.14);
+}
+
+.dark .ios-glass-strong {
+  box-shadow:
+    inset 0 1px 0 var(--glass-border),
+    0 24px 52px -18px rgba(0, 0, 0, 0.72);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 110, 140, 0.25);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

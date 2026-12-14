@@ -1,0 +1,6 @@
+{
+  "name": "أسماء الله الحسنى — شرح ابن القيم",
+  "description": "لوحة تفاعلية شاملة لأسماء الله الحسنى وشرحها المستند إلى كتاب شرح ابن القيم للدكتور عمر سليمان الأشقر، تعمل دون إنترنت.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
