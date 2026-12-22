@@ -44,7 +44,7 @@ export function PWAInstallModal({
               <div className="flex items-center gap-3">
                 <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl bg-white ring-1 ring-black/8 shadow-xs dark:ring-white/20">
                   <img
-                    src="/assets/aistudio/Dreamy_Watercolor_Planet_Galaxy_4fb16ad4.png"
+                    src="/pwa-192x192.png"
                     alt="أيقونة التطبيق"
                     className="h-full w-full scale-[1.22] object-cover object-center"
                   />

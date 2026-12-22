@@ -22,7 +22,7 @@ export function DashboardHeader({
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <div className="h-9 w-9 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-black/8 shadow-xs sm:h-10 sm:w-10 sm:rounded-2xl lg:h-11 lg:w-11 dark:ring-white/20">
             <img
-              src="/assets/aistudio/Dreamy_Watercolor_Planet_Galaxy_4fb16ad4.png"
+              src="/pwa-192x192.png"
               alt="أيقونة تطبيق أسماء الله الحسنى"
               className="h-full w-full scale-[1.22] object-cover object-center"
             />

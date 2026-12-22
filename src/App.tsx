@@ -64,7 +64,7 @@ export default function App() {
     setSelectedEntryId(entry.id);
   };
 
-  const showInstallButton = !isInstalled && (canInstallNatively || isIOS);
+  const showInstallButton = !isInstalled;
 
   return (
     <div className="relative min-h-dvh pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:pb-24">

@@ -11,6 +11,17 @@ initFirebaseApp();
 // Register service worker for full offline capability
 registerSW({
   immediate: true,
+  onRegisteredSW(_swUrl, registration) {
+    if (!registration) return;
+    window.addEventListener('online', () => {
+      void registration.update().catch(() => {
+        // Ignore transient network errors when checking for updates
+      });
+    });
+  },
+  onRegisterError() {
+    // Gracefully continue running if service workers are restricted
+  },
 });
 
 createRoot(document.getElementById('root')!).render(
