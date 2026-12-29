@@ -40,7 +40,7 @@ export function useTheme() {
     if (themeColorMeta) {
       themeColorMeta.setAttribute(
         'content',
-        theme === 'dark' ? '#151424' : '#FCFBF7',
+        theme === 'dark' ? '#000000' : '#FFFFFF',
       );
     }
   }, [theme]);

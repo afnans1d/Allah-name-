@@ -6,10 +6,8 @@ import {DashboardHeader} from './components/DashboardHeader';
 import {MobileDock, type DashboardView} from './components/MobileDock';
 import {NameCard} from './components/NameCard';
 import {NameDetailSheet} from './components/NameDetailSheet';
-import {PWAInstallModal} from './components/PWAInstallModal';
 import {ALL_DIVINE_NAMES} from './data/namesData';
 import {useOnlineStatus} from './hooks/useOnlineStatus';
-import {usePWAInstall} from './hooks/usePWAInstall';
 import {useStudyProgress} from './hooks/useStudyProgress';
 import {useTheme} from './hooks/useTheme';
 import type {DivineNameEntry} from './types/names';
@@ -17,8 +15,6 @@ import type {DivineNameEntry} from './types/names';
 export default function App() {
   const {isDark, toggleTheme} = useTheme();
   const isOnline = useOnlineStatus();
-  const {canInstallNatively, isInstalled, isIOS, promptInstall} =
-    usePWAInstall();
   const {
     readIds,
     favoriteIds,
@@ -32,7 +28,6 @@ export default function App() {
 
   const [activeView, setActiveView] = useState<DashboardView>('all');
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
-  const [isInstallModalOpen, setIsInstallModalOpen] = useState(false);
 
   const readSet = useMemo(() => new Set(readIds), [readIds]);
   const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
@@ -64,8 +59,6 @@ export default function App() {
     setSelectedEntryId(entry.id);
   };
 
-  const showInstallButton = !isInstalled;
-
   return (
     <div className="relative min-h-dvh pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:pb-24">
       <AmbientBackdrop />
@@ -74,8 +67,6 @@ export default function App() {
         isDark={isDark}
         onToggleTheme={toggleTheme}
         isOnline={isOnline}
-        showInstallButton={showInstallButton}
-        onOpenInstall={() => setIsInstallModalOpen(true)}
       />
 
       <main className="mx-auto max-w-[1380px] space-y-4 px-3 pt-3.5 sm:space-y-5 sm:px-6 sm:pt-5 lg:space-y-6 lg:px-8 lg:pt-6">
@@ -109,24 +100,24 @@ export default function App() {
             ))}
           </section>
         ) : (
-          <section className="ios-glass mx-auto max-w-lg rounded-[30px] p-8 text-center">
-            <BookOpenCheck className="mx-auto h-10 w-10 text-[#766F85] dark:text-[#938CA6]" />
-            <h2 className="font-display mt-3 text-2xl font-bold text-[#181420] dark:text-[#F8F7FC]">
+          <section className="ios-surface-panel mx-auto max-w-md rounded-[30px] p-8 text-center">
+            <BookOpenCheck className="mx-auto h-10 w-10 text-[#71717A] dark:text-[#9898A2]" />
+            <h2 className="font-display mt-3 text-2xl font-bold text-[#111116] dark:text-[#F5F5F7]">
               لا توجد أسماء مطابقة حاليًا
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#4D4759] dark:text-[#C8C3D6]">
+            <p className="mt-2 text-sm leading-relaxed text-[#484852] dark:text-[#C7C7CF]">
               {activeView === 'favorites'
                 ? 'لم تُضف أي اسم إلى المفضلة بعد. اضغط على أيقونة الحفظ في أي بطاقة لإضافتها هنا.'
                 : activeView === 'read'
                   ? 'لم تحدّد أي اسم كمقروء بعد.'
                   : 'لا توجد أسماء معروضة حاليًا.'}
             </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
               {activeView !== 'all' && (
                 <button
                   type="button"
                   onClick={() => setActiveView('all')}
-                  className="min-h-[42px] rounded-2xl bg-black/[0.06] px-5 text-sm font-semibold text-[#181420] transition hover:bg-black/10 dark:bg-white/10 dark:text-[#F8F7FC] dark:hover:bg-white/15"
+                  className="min-h-[44px] rounded-full bg-[#007AFF] px-6 text-sm font-bold text-white shadow-[0_8px_20px_-6px_rgba(0,122,255,0.5)] transition hover:brightness-105 active:scale-[0.97] dark:bg-[#0A84FF]"
                 >
                   العودة إلى لوحة الأسماء
                 </button>
@@ -165,14 +156,6 @@ export default function App() {
         onToggleRead={toggleRead}
         onToggleFavorite={toggleFavorite}
         onSaveNote={saveNote}
-      />
-
-      <PWAInstallModal
-        isOpen={isInstallModalOpen}
-        isIOS={isIOS}
-        canInstallNatively={canInstallNatively}
-        onClose={() => setIsInstallModalOpen(false)}
-        onTriggerNativeInstall={promptInstall}
       />
     </div>
   );

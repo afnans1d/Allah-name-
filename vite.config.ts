@@ -19,8 +19,8 @@ export default defineConfig(() => {
           name: 'أسماء الله الحسنى — شرح ابن القيم',
           short_name: 'أسماء الله',
           description: 'لوحة تفاعلية شاملة لأسماء الله الحسنى وشرحها المستند إلى شرح ابن القيم، تعمل دون إنترنت.',
-          theme_color: '#FFFCCB',
-          background_color: '#FFFDF7',
+          theme_color: '#FFFFFF',
+          background_color: '#FFFFFF',
           display: 'standalone',
           dir: 'rtl',
           lang: 'ar',
@@ -58,8 +58,11 @@ export default defineConfig(() => {
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: [
             {
-              urlPattern: ({request, sameOrigin}) =>
+              urlPattern: ({request, sameOrigin, url}) =>
                 sameOrigin &&
+                !url.pathname.startsWith('/@') &&
+                !url.pathname.startsWith('/node_modules/') &&
+                !url.searchParams.has('t') &&
                 ['document', 'script', 'style', 'font', 'image'].includes(
                   request.destination,
                 ),
@@ -107,7 +110,7 @@ export default defineConfig(() => {
       },
     },
     server: {
-      hmr: process.env.DISABLE_HMR !== 'true',
+      hmr: false,
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };

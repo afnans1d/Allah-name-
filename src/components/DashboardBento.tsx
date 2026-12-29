@@ -22,48 +22,42 @@ export function DashboardBento({
 
   return (
     <section aria-label="ملخص اللوحة اليومية">
-      {/* Progress Bento Widget — Crisp White, smart sizing across Mobile, iPad & Mac */}
-      <div className="relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-black/8 bg-white p-4 shadow-[0_14px_34px_-16px_rgba(24,20,32,0.12)] sm:rounded-[28px] sm:p-6 lg:rounded-[30px] lg:p-7 dark:border-white/45 dark:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.45)]">
-        <div className="flex items-center justify-between gap-3 sm:gap-6">
+      <div className="ios-surface-panel relative overflow-hidden rounded-[26px] p-4 sm:rounded-[30px] sm:p-6 lg:p-7">
+        <div className="flex items-center justify-between gap-4 sm:gap-6">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold text-[#5A526B] sm:text-sm">
+            <p className="text-xs font-bold text-[#71717A] sm:text-sm dark:text-[#9898A2]">
               تقدّم القراءة والتدبّر
             </p>
-            <div className="tabular-nums mt-1 flex items-baseline gap-1.5">
-              <span className="font-display text-2xl font-bold text-[#181420] sm:text-3xl lg:text-4xl">
+
+            <div className="tabular-nums mt-1 flex items-baseline gap-2">
+              <span className="font-display text-[32px] leading-none font-bold tracking-tight text-[#111116] sm:text-[40px] lg:text-[46px] dark:text-[#F5F5F7]">
                 {readNamesCount}
               </span>
-              <span className="text-xs font-semibold text-[#4D4759] sm:text-sm">
+              <span className="text-xs font-semibold text-[#71717A] sm:text-sm dark:text-[#9898A2]">
                 / {TOTAL_NAMES_COUNT} اسمًا
               </span>
             </div>
 
-            <dl className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] text-[#181420] sm:mt-4 sm:gap-2 sm:text-xs">
-              <div className="rounded-xl bg-[#76DDFF] px-2.5 py-1 font-semibold sm:px-3 sm:py-1.5">
+            <dl className="mt-3.5 flex flex-wrap items-center gap-2 text-[11px] font-bold sm:mt-4 sm:gap-2.5 sm:text-xs">
+              <div className="rounded-full bg-[#69C9FF] px-3 py-1 text-[#003152] sm:px-3.5 sm:py-1.5">
                 <dt className="inline">الصفحات: </dt>
-                <dd className="tabular-nums inline font-bold">
-                  {totalEntriesCount}
-                </dd>
+                <dd className="tabular-nums inline">{totalEntriesCount}</dd>
               </div>
-              <div className="rounded-xl bg-[#FFDAE1] px-2.5 py-1 font-semibold sm:px-3 sm:py-1.5">
+              <div className="rounded-full bg-[#FFB6CF] px-3 py-1 text-[#5C0D2C] sm:px-3.5 sm:py-1.5">
                 <dt className="inline">المفضلة: </dt>
-                <dd className="tabular-nums inline font-bold">
-                  {favoritesCount}
-                </dd>
+                <dd className="tabular-nums inline">{favoritesCount}</dd>
               </div>
-              <div className="rounded-xl bg-[#BCDF45] px-2.5 py-1 font-semibold sm:px-3 sm:py-1.5">
+              <div className="rounded-full bg-[#92E66B] px-3 py-1 text-[#143B06] sm:px-3.5 sm:py-1.5">
                 <dt className="inline">التأمّلات: </dt>
-                <dd className="tabular-nums inline font-bold">
-                  {notesCount}
-                </dd>
+                <dd className="tabular-nums inline">{notesCount}</dd>
               </div>
             </dl>
           </div>
 
-          {/* Solid Color Progress Ring */}
-          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#F5F4F8] sm:h-24 sm:w-24">
+          {/* Vibrant iOS Activity Progress Ring */}
+          <div className="relative flex h-[80px] w-[80px] shrink-0 items-center justify-center rounded-full bg-white shadow-xs sm:h-[96px] sm:w-[96px] dark:bg-black">
             <svg
-              className="h-20 w-20 -rotate-90 sm:h-24 sm:w-24"
+              className="h-[80px] w-[80px] -rotate-90 sm:h-[96px] sm:w-[96px]"
               viewBox="0 0 84 84"
               aria-hidden="true"
             >
@@ -72,23 +66,22 @@ export function DashboardBento({
                 cy="42"
                 r={radius}
                 fill="none"
-                strokeWidth="7"
-                className="stroke-black/10"
+                strokeWidth="7.5"
+                className="stroke-black/[0.08] dark:stroke-white/[0.14]"
               />
               <circle
                 cx="42"
                 cy="42"
                 r={radius}
                 fill="none"
-                strokeWidth="7"
+                strokeWidth="7.5"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
                 strokeDashoffset={strokeDashoffset}
-                stroke="#F86C0D"
-                className="transition-all duration-500"
+                className="stroke-[#007AFF] transition-all duration-500 ease-out dark:stroke-[#0A84FF]"
               />
             </svg>
-            <span className="tabular-nums absolute text-xs font-bold text-[#181420] sm:text-sm">
+            <span className="tabular-nums absolute text-xs font-bold text-[#111116] sm:text-sm dark:text-[#F5F5F7]">
               {progressPercentage}%
             </span>
           </div>
